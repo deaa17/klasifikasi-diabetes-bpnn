@@ -1,0 +1,76 @@
+{
+  "feature_order": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "medical_cols": [
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI"
+  ],
+  "train_medians": {
+    "Glucose": 117.0,
+    "BloodPressure": 72.0,
+    "SkinThickness": 29.0,
+    "Insulin": 125.0,
+    "BMI": 32.4
+  },
+  "iqr_bounds": {
+    "Pregnancies": {
+      "lower": -6.5,
+      "upper": 13.5
+    },
+    "Glucose": {
+      "lower": 36.375,
+      "upper": 203.375
+    },
+    "BloodPressure": {
+      "lower": 40.0,
+      "upper": 104.0
+    },
+    "SkinThickness": {
+      "lower": -1.5,
+      "upper": 58.5
+    },
+    "Insulin": {
+      "lower": -85.25,
+      "upper": 344.75
+    },
+    "BMI": {
+      "lower": 14.100000000000001,
+      "upper": 50.1
+    },
+    "DiabetesPedigreeFunction": {
+      "lower": -0.346375,
+      "upper": 1.2306249999999999
+    },
+    "Age": {
+      "lower": -1.5,
+      "upper": 66.5
+    }
+  },
+  "split_info": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratify": true,
+    "n_total": 768,
+    "n_train": 614,
+    "n_test": 154,
+    "train_class_counts": {
+      "0": 400,
+      "1": 214
+    },
+    "test_class_counts": {
+      "0": 100,
+      "1": 54
+    }
+  }
+}

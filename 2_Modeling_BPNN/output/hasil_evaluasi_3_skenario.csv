@@ -1,0 +1,4 @@
+Skenario,Nama Skenario,Arsitektur,Learning Rate,Batch Size,Alpha (L2),Early Stopping,Sample Weight,Train Accuracy,Train F1,Test Accuracy,Test Precision,Test Recall,Test F1-Score,ROC-AUC,Final Loss,Jumlah Epoch/Iterasi,TP,TN,FP,FN,Gap Accuracy (Train-Test),Gap F1 (Train-Test)
+Skenario 1,Baseline (8-16-1),8-16-1,0.01,32,0.0001,False,None,0.8632,0.8125,0.7273,0.6111,0.6111,0.6111,0.8,0.3269,137,33,79,21,21,0.1359,0.2014
+Skenario 2,Deeper Network (8-32-16-1),8-32-16-1,0.001,32,0.0001,False,None,0.9593,0.9417,0.6948,0.5614,0.5926,0.5766,0.7676,0.1399,300,32,75,25,22,0.2645,0.3651
+Skenario 3,Reg L2 + Early Stopping + Balanced (8-32-16-1),8-32-16-1,0.001,16,0.05,True,balanced,0.785,0.7155,0.7208,0.5821,0.7222,0.6446,0.8094,0.4499,30,39,72,28,15,0.0642,0.0709

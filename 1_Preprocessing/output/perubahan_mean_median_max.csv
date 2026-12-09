@@ -1,0 +1,10 @@
+,mean_sebelum,mean_sesudah,median_sebelum,median_sesudah,max_sebelum,max_sesudah
+Pregnancies,3.845,3.837,3.0,3.0,17.0,13.5
+Glucose,120.895,121.656,117.0,117.0,199.0,199.0
+BloodPressure,69.105,72.358,72.0,72.0,122.0,104.0
+SkinThickness,20.536,29.048,23.0,29.0,99.0,58.5
+Insulin,79.799,135.514,30.5,125.0,846.0,344.75
+BMI,31.993,32.393,32.0,32.4,67.1,50.1
+DiabetesPedigreeFunction,0.472,0.46,0.372,0.372,2.42,1.231
+Age,33.241,33.2,29.0,29.0,81.0,66.5
+Outcome,0.349,0.349,0.0,0.0,1.0,1.0

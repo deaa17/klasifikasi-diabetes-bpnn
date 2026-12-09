@@ -1,0 +1,10 @@
+,Sebelum,Sesudah,Keterangan
+Pregnancies,111,111,Valid (tidak diubah)
+Glucose,5,0,Missing → median (fit X_train)
+BloodPressure,35,0,Missing → median (fit X_train)
+SkinThickness,227,0,Missing → median (fit X_train)
+Insulin,374,0,Missing → median (fit X_train)
+BMI,11,0,Missing → median (fit X_train)
+DiabetesPedigreeFunction,0,0,-
+Age,0,0,-
+Outcome,500,500,Valid (tidak diubah)

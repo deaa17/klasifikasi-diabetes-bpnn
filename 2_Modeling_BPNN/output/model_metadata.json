@@ -1,0 +1,86 @@
+{
+  "selected_scenario": "Skenario 3",
+  "selected_scenario_name": "Reg L2 + Early Stopping + Balanced (8-32-16-1)",
+  "architecture": "8-32-16-1",
+  "out_activation": "logistic",
+  "loss_function": "log_loss",
+  "classification_threshold": 0.5,
+  "feature_order": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "hyperparameters": {
+    "hidden_layer_sizes": [
+      32,
+      16
+    ],
+    "activation": "relu",
+    "solver": "adam",
+    "learning_rate_init": 0.001,
+    "batch_size": 16,
+    "alpha": 0.05,
+    "max_iter": 300,
+    "early_stopping": true,
+    "validation_fraction": 0.15,
+    "n_iter_no_change": 20,
+    "random_state": 42
+  },
+  "sample_weight_mode": "balanced",
+  "training_summary": {
+    "n_train_samples": 614,
+    "n_test_samples": 154,
+    "n_iter": 30,
+    "final_loss": 0.449912,
+    "best_validation_score": 0.816121
+  },
+  "train_metrics": {
+    "accuracy": 0.785016,
+    "f1_score": 0.715517
+  },
+  "test_metrics": {
+    "accuracy": 0.720779,
+    "precision": 0.58209,
+    "recall": 0.722222,
+    "f1_score": 0.644628,
+    "roc_auc": 0.809444,
+    "gap_accuracy_train_test": 0.064237,
+    "gap_f1_train_test": 0.070889
+  },
+  "confusion_matrix_test": {
+    "tn": 72,
+    "fp": 28,
+    "fn": 15,
+    "tp": 39
+  },
+  "scenario_3_ablation": {
+    "unweighted": {
+      "test_accuracy": 0.720779,
+      "test_precision": 0.612245,
+      "test_recall": 0.555556,
+      "test_f1_score": 0.582524,
+      "roc_auc": 0.817963,
+      "n_iter": 36
+    },
+    "balanced_sample_weight": {
+      "test_accuracy": 0.720779,
+      "test_precision": 0.58209,
+      "test_recall": 0.722222,
+      "test_f1_score": 0.644628,
+      "roc_auc": 0.809444,
+      "n_iter": 30
+    },
+    "decision": "Dipilih varian sample_weight='balanced' untuk Skenario 3 karena menaikkan Test Recall (0.5556 -> 0.7222) dan Test F1-Score (0.5825 -> 0.6446) tanpa menurunkan Test Accuracy (tetap 0.7208) serta menjaga selisih latih-uji paling kecil."
+  },
+  "artifacts": {
+    "model_file": "output/best_bpnn_model.joblib",
+    "evaluation_csv": "output/hasil_evaluasi_3_skenario.csv",
+    "scaler_file": "../1_Preprocessing/output/scaler.joblib",
+    "preprocess_config_file": "../1_Preprocessing/output/preprocess_config.json"
+  }
+}

@@ -1,0 +1,9 @@
+fitur,Q1_train,Q3_train,IQR_train,batas_bawah,batas_atas,outlier_train_bawah,outlier_train_atas,total_outlier_train,persen_train,outlier_test_bawah,outlier_test_atas,total_outlier_test,persen_test,total_outlier
+Pregnancies,1.0,6.0,5.0,-6.5,13.5,0,2,2,0.33,0,2,2,1.3,4
+Glucose,99.0,140.75,41.75,36.375,203.375,0,0,0,0.0,0,0,0,0.0,0
+BloodPressure,64.0,80.0,16.0,40.0,104.0,4,9,13,2.2,0,1,1,0.7,14
+SkinThickness,21.0,36.0,15.0,-1.5,58.5,0,2,2,0.46,0,1,1,0.98,3
+Insulin,76.0,183.5,107.5,-85.25,344.75,0,17,17,5.25,0,8,8,11.43,25
+BMI,27.6,36.6,9.0,14.1,50.1,0,6,6,0.99,0,2,2,1.32,8
+DiabetesPedigreeFunction,0.245,0.6392,0.3942,-0.3464,1.2306,0,19,19,3.09,0,6,6,3.9,25
+Age,24.0,41.0,17.0,-1.5,66.5,0,6,6,0.98,0,3,3,1.95,9

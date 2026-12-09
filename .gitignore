@@ -1,0 +1,15 @@
+# Arsip & file sementara lokal (tidak diunggah ke GitHub)
+_backup_arsip/
+.venv/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter & editor temp files
+.ipynb_checkpoints/
+~$*.docx
+*.tmp
+.DS_Store
+Thumbs.db

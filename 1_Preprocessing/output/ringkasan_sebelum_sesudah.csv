@@ -1,0 +1,8 @@
+Indikator,Sebelum,Sesudah
+Jumlah baris,768,768
+Jumlah duplikat,0,0
+Total nilai 0 di 5 kolom medis (missing),652,0
+Missing value tersisa (Train + Test),652,0
+"Total sel outlier (metode IQR, Train + Test)",88,0
+Jumlah baris training,-,614
+Jumlah baris testing,-,154
