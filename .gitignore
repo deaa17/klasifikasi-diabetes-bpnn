@@ -1,6 +1,8 @@
 # Arsip & file sementara lokal (tidak diunggah ke GitHub)
 _backup_arsip/
 .venv/
+5_Jurnal_Referensi
+4_Laporan
 
 # Python cache & bytecode
 __pycache__/
@@ -13,3 +15,6 @@ __pycache__/
 *.tmp
 .DS_Store
 Thumbs.db
+
+5_Jurnal_Referensi/
+n4_Laporan/
