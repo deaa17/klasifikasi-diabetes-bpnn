@@ -182,27 +182,41 @@ def build_scenario_configs() -> list[dict]:
     ]
 
 
+SCENARIO_PALETTE = [
+    {"color": "#64748B", "linestyle": "--", "linewidth": 2.0},   # Skenario 1 (Baseline)
+    {"color": "#C0392B", "linestyle": "-.", "linewidth": 2.0},   # Skenario 2 (Overfitting)
+    {"color": "#1F4E79", "linestyle": "-", "linewidth": 2.5},    # Skenario 3 (Terpilih)
+]
+
+
+def _style_academic_ax(ax, grid_axis: str = "both") -> None:
+    """Terapkan gaya grafik akademik berlatar putih tanpa top/right spine."""
+    ax.set_facecolor("white")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color("#475569")
+    ax.spines["bottom"].set_color("#475569")
+    ax.tick_params(colors="#1E293B")
+    if grid_axis:
+        ax.grid(True, axis=grid_axis, linestyle=":", alpha=0.6, color="#CBD5E1")
+        ax.set_axisbelow(True)
+
+
 def plot_loss_curves(results: list[dict], out_path: Path) -> None:
     """Buat grafik Training Loss (3 skenario) dan Validation Score (Skenario 3)."""
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.8), dpi=300)
-
-    styles = [
-        {"color": "#555555", "linestyle": "--", "linewidth": 1.8},
-        {"color": "#888888", "linestyle": "-.", "linewidth": 1.8},
-        {"color": "#000000", "linestyle": "-", "linewidth": 2.3},
-    ]
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.8), dpi=300, facecolor="white")
 
     ax0 = axes[0]
-    for res, st in zip(results, styles):
+    for res, st in zip(results, SCENARIO_PALETTE):
         loss_curve = res["model"].loss_curve_
         epochs = np.arange(1, len(loss_curve) + 1)
         label = f"{res['skenario']} ({res['arsitektur']}, {len(loss_curve)} ep, loss={loss_curve[-1]:.3f})"
         ax0.plot(epochs, loss_curve, label=label, **st)
-    ax0.set_title("(a) Kurva Training Loss (Binary Cross-Entropy)", fontsize=11, fontweight="bold")
-    ax0.set_xlabel("Epoch / Iterasi", fontsize=10)
-    ax0.set_ylabel("Training Loss (log_loss)", fontsize=10)
-    ax0.grid(True, linestyle=":", alpha=0.5, color="#AAAAAA")
-    ax0.legend(fontsize=8.5, frameon=True, edgecolor="#333333")
+    ax0.set_title("(a) Kurva Training Loss (Binary Cross-Entropy)", fontsize=11, fontweight="bold", color="#0F172A")
+    ax0.set_xlabel("Epoch / Iterasi", fontsize=10, color="#1E293B")
+    ax0.set_ylabel("Training Loss (log_loss)", fontsize=10, color="#1E293B")
+    _style_academic_ax(ax0)
+    ax0.legend(fontsize=8.5, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
     ax1 = axes[1]
     res3 = results[2]
@@ -210,43 +224,45 @@ def plot_loss_curves(results: list[dict], out_path: Path) -> None:
     epochs3 = np.arange(1, len(val_scores) + 1)
     best_ep = int(np.argmax(val_scores)) + 1
     best_val = float(np.max(val_scores))
-    ax1.plot(epochs3, val_scores, color="#000000", linewidth=2.0, marker="o", markersize=3.5, label="Validation Accuracy (15% val)")
-    ax1.axvline(best_ep, color="#444444", linestyle="--", linewidth=1.3, label=f"Best Epoch = {best_ep} (Acc = {best_val:.4f})")
-    ax1.scatter([best_ep], [best_val], color="#000000", s=55, zorder=5)
-    ax1.set_title("(b) Validation Score Skenario 3 (Early Stopping)", fontsize=11, fontweight="bold")
-    ax1.set_xlabel("Epoch / Iterasi", fontsize=10)
-    ax1.set_ylabel("Validation Accuracy", fontsize=10)
+    ax1.plot(epochs3, val_scores, color="#1F4E79", linewidth=2.1, marker="o", markersize=3.8, label="Validation Accuracy (15% val)")
+    ax1.axvline(best_ep, color="#64748B", linestyle="--", linewidth=1.4, label=f"Best Epoch = {best_ep} (Acc = {best_val:.4f})")
+    ax1.scatter([best_ep], [best_val], color="#1F4E79", edgecolor="white", linewidth=0.9, s=68, zorder=5)
+    ax1.set_title("(b) Validation Score Skenario 3 (Early Stopping)", fontsize=11, fontweight="bold", color="#0F172A")
+    ax1.set_xlabel("Epoch / Iterasi", fontsize=10, color="#1E293B")
+    ax1.set_ylabel("Validation Accuracy", fontsize=10, color="#1E293B")
     ax1.set_ylim(max(0.45, min(val_scores) - 0.05), min(1.0, best_val + 0.07))
-    ax1.grid(True, linestyle=":", alpha=0.5, color="#AAAAAA")
-    ax1.legend(fontsize=8.5, frameon=True, edgecolor="#333333", loc="lower right")
+    _style_academic_ax(ax1)
+    ax1.legend(fontsize=8.5, frameon=True, facecolor="white", edgecolor="#CBD5E1", loc="lower right")
 
-    fig.suptitle("Kurva Pembelajaran Pelatihan BPNN pada 3 Skenario Eksperimen", fontsize=12.5, fontweight="bold")
+    fig.suptitle("Kurva Pembelajaran Pelatihan BPNN pada 3 Skenario Eksperimen", fontsize=12.5, fontweight="bold", color="#0F172A")
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
 def plot_confusion_matrices(results: list[dict], out_path: Path) -> None:
-    """Buat panel 1x3 Confusion Matrix data uji (n=154) ramah cetak hitam-putih."""
-    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.7), dpi=300)
+    """Buat panel 1x3 Confusion Matrix data uji (n=154) dengan colormap Blues."""
+    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.7), dpi=300, facecolor="white")
     class_labels = ["Tidak Diabetes (0)", "Diabetes (1)"]
     cell_tags = [["TN", "FP"], ["FN", "TP"]]
 
     for ax, res in zip(axes, results):
         cm = res["eval"]["cm"]
         total = int(cm.sum())
-        ax.imshow(cm, interpolation="nearest", cmap="Greys", vmin=0, vmax=max(95, int(cm.max() * 1.15)))
+        ax.imshow(cm, interpolation="nearest", cmap="Blues", vmin=0, vmax=max(95, int(cm.max() * 1.15)))
+        _style_academic_ax(ax, grid_axis="")
         ax.set_xticks([0, 1])
         ax.set_yticks([0, 1])
         ax.set_xticklabels(class_labels, fontsize=8.5)
         ax.set_yticklabels(class_labels, fontsize=8.5)
-        ax.set_xlabel("Label Prediksi", fontsize=9.5, fontweight="bold")
-        ax.set_ylabel("Label Aktual", fontsize=9.5, fontweight="bold")
+        ax.set_xlabel("Label Prediksi", fontsize=9.5, fontweight="bold", color="#1E293B")
+        ax.set_ylabel("Label Aktual", fontsize=9.5, fontweight="bold", color="#1E293B")
         ax.set_title(
             f"{res['skenario']} ({res['arsitektur']})\n"
             f"Acc={res['eval']['test_acc']:.3f} | Rec={res['eval']['test_rec']:.3f} | F1={res['eval']['test_f1']:.3f}",
             fontsize=9.5,
             fontweight="bold",
+            color="#0F172A",
         )
 
         thresh = cm.max() * 0.55
@@ -254,7 +270,7 @@ def plot_confusion_matrices(results: list[dict], out_path: Path) -> None:
             for j in range(2):
                 val = int(cm[i, j])
                 pct = val / total * 100.0
-                txt_color = "white" if val > thresh else "black"
+                txt_color = "white" if val > thresh else "#0F172A"
                 ax.text(
                     j,
                     i,
@@ -266,31 +282,34 @@ def plot_confusion_matrices(results: list[dict], out_path: Path) -> None:
                     fontweight="bold",
                 )
 
-    fig.suptitle("Confusion Matrix Data Uji (n = 154) Ketiga Skenario BPNN", fontsize=12.5, fontweight="bold")
+    fig.suptitle("Confusion Matrix Data Uji (n = 154) Ketiga Skenario BPNN", fontsize=12.5, fontweight="bold", color="#0F172A")
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
 def plot_metric_comparison(results: list[dict], out_path: Path) -> None:
-    """Buat diagram batang berkelompok metrik uji dengan pola arsiran ramah cetak B&W."""
+    """Buat diagram batang berkelompok metrik uji dengan palet warna akademik konsisten."""
     metrics = ["Accuracy", "Precision", "Recall", "F1-Score"]
     keys = ["test_acc", "test_prec", "test_rec", "test_f1"]
 
     x = np.arange(len(metrics))
     width = 0.25
+    bar_colors = [st["color"] for st in SCENARIO_PALETTE]
 
-    bar_styles = [
-        {"color": "#D9D9D9", "hatch": "//", "edgecolor": "#000000"},
-        {"color": "#8C8C8C", "hatch": "..", "edgecolor": "#000000"},
-        {"color": "#2B2B2B", "hatch": "", "edgecolor": "#000000"},
-    ]
-
-    fig, ax = plt.subplots(figsize=(10.0, 5.5), dpi=300)
-    for idx, (res, st) in enumerate(zip(results, bar_styles)):
+    fig, ax = plt.subplots(figsize=(10.2, 5.6), dpi=300, facecolor="white")
+    for idx, (res, col) in enumerate(zip(results, bar_colors)):
         vals = [res["eval"][k] for k in keys]
         offset = (idx - 1) * width
-        bars = ax.bar(x + offset, vals, width, label=f"{res['skenario']} — {res['nama']}", linewidth=1.0, **st)
+        bars = ax.bar(
+            x + offset,
+            vals,
+            width,
+            label=f"{res['skenario']} — {res['nama']}",
+            color=col,
+            edgecolor="white",
+            linewidth=0.8,
+        )
         for bar, v in zip(bars, vals):
             ax.text(
                 bar.get_x() + bar.get_width() / 2.0,
@@ -300,50 +319,43 @@ def plot_metric_comparison(results: list[dict], out_path: Path) -> None:
                 va="bottom",
                 fontsize=8.5,
                 fontweight="bold",
-                color="#000000",
+                color="#0F172A",
             )
 
     ax.set_xticks(x)
     ax.set_xticklabels(metrics, fontsize=10.5, fontweight="bold")
-    ax.set_ylabel("Skor Evaluasi Data Uji", fontsize=10.5, fontweight="bold")
-    ax.set_ylim(0.0, 0.88)
-    ax.set_title("Perbandingan Metrik Evaluasi Data Uji Ketiga Skenario BPNN", fontsize=12, fontweight="bold")
-    ax.grid(axis="y", linestyle=":", alpha=0.55, color="#AAAAAA")
-    ax.set_axisbelow(True)
-    ax.legend(fontsize=8.8, frameon=True, edgecolor="#333333", loc="upper right")
+    ax.set_ylabel("Skor Evaluasi Data Uji", fontsize=10.5, fontweight="bold", color="#1E293B")
+    ax.set_ylim(0.0, 0.92)
+    ax.set_title("Perbandingan Metrik Evaluasi Data Uji Ketiga Skenario BPNN", fontsize=12, fontweight="bold", color="#0F172A")
+    _style_academic_ax(ax, grid_axis="y")
+    ax.legend(fontsize=8.8, frameon=True, facecolor="white", edgecolor="#CBD5E1", loc="upper right")
 
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
 def plot_roc_curves(results: list[dict], out_path: Path) -> None:
     """Buat grafik kurva ROC ketiga skenario beserta nilai AUC."""
-    fig, ax = plt.subplots(figsize=(7.0, 6.0), dpi=300)
+    fig, ax = plt.subplots(figsize=(7.0, 6.0), dpi=300, facecolor="white")
 
-    roc_styles = [
-        {"color": "#555555", "linestyle": "--", "linewidth": 1.9},
-        {"color": "#888888", "linestyle": "-.", "linewidth": 1.9},
-        {"color": "#000000", "linestyle": "-", "linewidth": 2.4},
-    ]
-
-    for res, st in zip(results, roc_styles):
+    for res, st in zip(results, SCENARIO_PALETTE):
         fpr = res["eval"]["fpr"]
         tpr = res["eval"]["tpr"]
         auc_val = res["eval"]["roc_auc"]
         ax.plot(fpr, tpr, label=f"{res['skenario']} ({res['arsitektur']}) — AUC = {auc_val:.4f}", **st)
 
-    ax.plot([0, 1], [0, 1], color="#AAAAAA", linestyle=":", linewidth=1.4, label="Acak / Random (AUC = 0.5000)")
-    ax.set_xlabel("False Positive Rate (1 - Spesifisitas)", fontsize=10.5, fontweight="bold")
-    ax.set_ylabel("True Positive Rate (Recall / Sensitivitas)", fontsize=10.5, fontweight="bold")
-    ax.set_title("Kurva ROC Data Uji Ketiga Skenario BPNN (n = 154)", fontsize=12, fontweight="bold")
+    ax.plot([0, 1], [0, 1], color="#94A3B8", linestyle=":", linewidth=1.5, label="Acak / Random (AUC = 0.5000)")
+    ax.set_xlabel("False Positive Rate (1 - Spesifisitas)", fontsize=10.5, fontweight="bold", color="#1E293B")
+    ax.set_ylabel("True Positive Rate (Recall / Sensitivitas)", fontsize=10.5, fontweight="bold", color="#1E293B")
+    ax.set_title("Kurva ROC Data Uji Ketiga Skenario BPNN (n = 154)", fontsize=12, fontweight="bold", color="#0F172A")
     ax.set_xlim(-0.02, 1.02)
     ax.set_ylim(-0.02, 1.02)
-    ax.grid(True, linestyle=":", alpha=0.55, color="#AAAAAA")
-    ax.legend(fontsize=8.8, frameon=True, edgecolor="#333333", loc="lower right")
+    _style_academic_ax(ax)
+    ax.legend(fontsize=8.8, frameon=True, facecolor="white", edgecolor="#CBD5E1", loc="lower right")
 
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
