@@ -177,10 +177,8 @@ def style_table_borders_and_widths(table, widths_cm: list[float]) -> None:
             tcw.set(qn("w:type"), "dxa")
 
 
-def set_cell_style(
-    cell, *, fill_hex: str | None = None, pad_x_pt: float = 4.0, pad_y_pt: float = 3.5
-) -> None:
-    """Set per-cell padding and optional subtle monochrome shading."""
+def set_cell_style(cell, *, pad_x_pt: float = 4.0, pad_y_pt: float = 3.5) -> None:
+    """Set per-cell padding with plain unshaded white background."""
     tcpr = cell._tc.get_or_add_tcPr()
     tc_mar = OxmlElement("w:tcMar")
     for side, pts in (("top", pad_y_pt), ("bottom", pad_y_pt), ("left", pad_x_pt), ("right", pad_x_pt)):
@@ -189,10 +187,6 @@ def set_cell_style(
         node.set(qn("w:type"), "dxa")
         tc_mar.append(node)
     tcpr.append(tc_mar)
-    if fill_hex:
-        tcpr.append(
-            parse_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="{fill_hex}"/>')
-        )
 
 
 def add_screenshot_with_caption(
@@ -214,7 +208,7 @@ def add_screenshot_with_caption(
     pic_sppr.append(
         parse_xml(
             f'<a:ln {nsdecls("a")} w="6350">'
-            '  <a:solidFill><a:srgbClr val="333333"/></a:solidFill>'
+            '  <a:solidFill><a:srgbClr val="000000"/></a:solidFill>'
             '  <a:prstDash val="solid"/>'
             "</a:ln>"
         )
@@ -262,9 +256,7 @@ def build_identity_table(doc: Document) -> None:
             "Metode Pengujian",
             [
                 ("Black-Box Testing", False, True),
-                (" (Pengujian Fungsional & Integritas ", False, False),
-                ("Pipeline", False, True),
-                (" Inferensi)", False, False),
+                (" (Pengujian Fungsional & Alur Inferensi)", False, False),
             ],
         ),
         ("Tanggal Pengujian", [("13 Desember 2026", False, False)]),
@@ -277,8 +269,8 @@ def build_identity_table(doc: Document) -> None:
         row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
 
         c0, c1 = row.cells[0], row.cells[1]
-        set_cell_style(c0, fill_hex="F2F2F2", pad_x_pt=5.0, pad_y_pt=3.5)
-        set_cell_style(c1, fill_hex=None, pad_x_pt=5.0, pad_y_pt=3.5)
+        set_cell_style(c0, pad_x_pt=5.0, pad_y_pt=3.5)
+        set_cell_style(c1, pad_x_pt=5.0, pad_y_pt=3.5)
         c0.vertical_alignment = WD_ALIGN_VERTICAL.TOP
         c1.vertical_alignment = WD_ALIGN_VERTICAL.TOP
 
@@ -320,41 +312,41 @@ def build_test_matrix_table(doc: Document) -> None:
         (
             "TC-01",
             "Akses Live & Tampilan Awal",
-            "Akses URL https://skrining-diabetes-bpnn.streamlit.app/",
-            "Halaman termuat penuh beserta sidebar 4 anggota, spesifikasi model, disclaimer, dan formulir 8 fitur.",
-            "Halaman termuat utuh; sidebar menampilkan 4 anggota tim, spesifikasi model Skenario 3, dan disclaimer medis; formulir 8 fitur serta 2 tombol preset siap digunakan.",
+            "Buka URL https://skrining-diabetes-bpnn.streamlit.app/",
+            "Halaman termuat penuh beserta sidebar 4 anggota, info model, disclaimer, dan form 8 fitur.",
+            "Halaman tampil utuh; sidebar memuat 4 anggota tim, metrik Skenario 3, dan disclaimer; form 8 fitur dan 2 tombol preset siap dipakai.",
             "Lulus (Valid)",
         ),
         (
             "TC-02",
             "Preset Profil Risiko Rendah",
             "Klik Isi Contoh Profil Risiko Rendah (Pregnancies=1, Glucose=95.0, BloodPressure=68.0, SkinThickness=22.0, Insulin=85.0, BMI=23.5, DPF=0.250, Age=25) lalu Analisis Risiko Diabetes",
-            "Prediksi Outcome = 0 (risiko rendah), seluruh parameter berstatus Nilai Asli, tabel referensi klinis tampil.",
-            "Prediksi Outcome = 0 (Tidak Berisiko / Risiko Rendah) dengan probabilitas 2,17%; seluruh 8 parameter berstatus Nilai Asli dan tabel referensi PERKENI 2024 / ADA 2026 tampil sesuai.",
+            "Prediksi Outcome = 0 (risiko rendah), semua fitur Nilai Asli, tabel referensi klinis tampil.",
+            "Prediksi Outcome = 0 (Tidak Berisiko / Risiko Rendah) 2,17%; 8 fitur berstatus Nilai Asli dan tabel referensi PERKENI 2024 / ADA 2026 tampil.",
             "Lulus (Valid)",
         ),
         (
             "TC-03",
             "Preset Profil Risiko Tinggi",
             "Klik Isi Contoh Profil Risiko Tinggi (Pregnancies=6, Glucose=168.0, BloodPressure=88.0, SkinThickness=35.0, Insulin=210.0, BMI=36.2, DPF=0.850, Age=52) lalu Analisis Risiko Diabetes",
-            "Notifikasi pengisian preset muncul, prediksi Outcome = 1 (berisiko diabetes), dan indikator klinis berisiko ditandai.",
-            "Konfirmasi pengisian preset tampil; prediksi Outcome = 1 (Berisiko Diabetes) probabilitas 92,77%; 8 fitur berstatus Nilai Asli dengan tanda pradiabetes/TGT (140–199 mg/dL), waspada TD (>= 80 mmHg), obesitas (>= 25 kg/m²), dan usia > 40 tahun.",
+            "Pesan pengisian preset muncul, prediksi Outcome = 1 (berisiko diabetes), indikator berisiko ditandai.",
+            "Pesan konfirmasi preset tampil; prediksi Outcome = 1 (Berisiko Diabetes) 92,77%; semua Nilai Asli dengan tanda pradiabetes (140–199 mg/dL), TD waspada (>= 80 mmHg), obesitas (>= 25 kg/m²), dan usia > 40 thn.",
             "Lulus (Valid)",
         ),
         (
             "TC-04",
-            "Imputasi Otomatis Nilai 0 Medis & IQR Capping",
+            "Imputasi Nilai 0 Medis & IQR Capping",
             "Input manual: Pregnancies=0, Glucose=130.0, BloodPressure=0.0, SkinThickness=0.0, Insulin=500.0, BMI=0.0, DPF=0.405, Age=35",
-            "Pregnancies=0 dipertahankan; nilai 0 kolom medis terimputasi median latih; Insulin=500 dipotong ke batas atas IQR 344,75.",
-            "Prediksi Outcome = 0 probabilitas 41,08%; Pregnancies=0 tetap Nilai Asli; notifikasi mengubah BloodPressure (0 -> 72,0), SkinThickness (0 -> 29,0), BMI (0 -> 32,4); IQR capping memotong Insulin (500,000 -> 344,750).",
+            "Pregnancies=0 tetap 0; nilai 0 kolom medis diisi median latih; Insulin=500 dipotong ke batas atas IQR 344,75.",
+            "Prediksi Outcome = 0 (41,08%); Pregnancies=0 tetap Nilai Asli; notifikasi mengisi BloodPressure (0 -> 72,0), SkinThickness (0 -> 29,0), BMI (0 -> 32,4); IQR capping memotong Insulin (500,000 -> 344,750).",
             "Lulus (Valid)",
         ),
         (
             "TC-05",
             "Input Manual Data Klinis Parsial",
             "Input manual: Pregnancies=2, Glucose=145.0, BloodPressure=84.0, SkinThickness=0.0, Insulin=0.0, BMI=31.5, DPF=0.520, Age=42",
-            "SkinThickness=0 dan Insulin=0 terimputasi median latih, 6 fitur lain tetap Nilai Asli, hasil dan rujukan klinis tampil sesuai.",
-            "Prediksi Outcome = 1 (Berisiko Diabetes) probabilitas 62,42%; imputasi otomatis mengisi SkinThickness (0 -> 29,0) dan Insulin (0 -> 125,0); 6 fitur lain Nilai Asli dengan tanda pradiabetes (145 mg/dL), TD waspada (84 mmHg), dan obesitas (31,5 kg/m²).",
+            "SkinThickness=0 dan Insulin=0 diisi median latih, 6 fitur lain tetap Nilai Asli, rujukan klinis tampil.",
+            "Prediksi Outcome = 1 (62,42%); imputasi otomatis mengisi SkinThickness (0 -> 29,0) dan Insulin (0 -> 125,0); 6 fitur lain Nilai Asli dengan tanda pradiabetes (145 mg/dL), TD waspada (84 mmHg), dan obesitas (31,5 kg/m²).",
             "Lulus (Valid)",
         ),
     ]
@@ -369,7 +361,7 @@ def build_test_matrix_table(doc: Document) -> None:
     hdr_trpr.append(OxmlElement("w:cantSplit"))
     for c_idx, h_txt in enumerate(headers):
         cell = hdr.cells[c_idx]
-        set_cell_style(cell, fill_hex="F2F2F2", pad_x_pt=3.5, pad_y_pt=4.0)
+        set_cell_style(cell, pad_x_pt=3.5, pad_y_pt=4.0)
         cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
         cp = cell.paragraphs[0]
         cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -383,7 +375,7 @@ def build_test_matrix_table(doc: Document) -> None:
         row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
         for c_idx, val in enumerate(r_vals):
             cell = row.cells[c_idx]
-            set_cell_style(cell, fill_hex=None, pad_x_pt=3.5, pad_y_pt=3.5)
+            set_cell_style(cell, pad_x_pt=3.5, pad_y_pt=3.5)
             cell.vertical_alignment = WD_ALIGN_VERTICAL.TOP
             cp = cell.paragraphs[0]
             cp.alignment = (
@@ -436,24 +428,17 @@ def generate_testing_docx(docx_path: Path) -> None:
     add_body_paragraph(
         doc,
         [
-            ("Pengujian fungsional berbasis ", False, False),
+            ("Pengujian dilakukan memakai metode ", False, False),
             ("Black-Box Testing", False, True),
             (
-                " dilakukan secara langsung pada aplikasi yang telah dideploy di Streamlit Community Cloud "
-                "(https://skrining-diabetes-bpnn.streamlit.app/). Pengujian berfokus pada kestabilan tampilan, "
-                "ketepatan mekanisme tombol contoh cepat (",
+                " langsung pada aplikasi live di https://skrining-diabetes-bpnn.streamlit.app/. "
+                "Lima skenario diuji untuk mengecek tampilan awal, tombol preset, pengisian nilai 0 kolom medis dengan "
+                "median data latih, pembatasan nilai ekstrem (",
                 False,
                 False,
             ),
-            ("preset", False, True),
-            ("), konsistensi imputasi nilai 0 pada lima kolom medis, pembatasan pencilan (", False, False),
             ("IQR capping", False, True),
-            (
-                "), serta keakuratan keluaran probabilitas model BPNN Skenario 3 pada lima skenario uji "
-                "sebagaimana dirangkum pada Tabel 1.",
-                False,
-                False,
-            ),
+            ("), serta hasil prediksi model BPNN, seperti dirangkum pada Tabel 1.", False, False),
         ],
     )
     build_test_matrix_table(doc)
@@ -466,22 +451,9 @@ def generate_testing_docx(docx_path: Path) -> None:
             "heading": "3.1 TC-01 — Akses Live dan Tampilan Awal",
             "analysis": [
                 (
-                    "Pengaksesan tautan produksi https://skrining-diabetes-bpnn.streamlit.app/ berhasil memuat "
-                    "antarmuka utama secara utuh tanpa galat pemuatan berkas maupun artefak model. Bilah sisi (",
-                    False,
-                    False,
-                ),
-                ("sidebar", False, True),
-                (
-                    ") menampilkan daftar lengkap empat anggota tim, ringkasan metrik kinerja model BPNN Skenario 3, "
-                    "serta ",
-                    False,
-                    False,
-                ),
-                ("disclaimer", False, True),
-                (
-                    " medis, sedangkan area utama menyediakan dua tombol contoh profil pasien dan delapan bidang "
-                    "input parameter klinis yang siap diisi.",
+                    "Aplikasi live dibuka lewat https://skrining-diabetes-bpnn.streamlit.app/ untuk mengecek halaman awal. "
+                    "Halaman tampil penuh tanpa error, dengan sidebar berisi 4 anggota tim, ringkasan metrik Skenario 3, "
+                    "dan disclaimer medis di samping form input 8 fitur.",
                     False,
                     False,
                 ),
@@ -493,7 +465,7 @@ def generate_testing_docx(docx_path: Path) -> None:
                     [
                         ("Tampilan awal aplikasi ", False, False),
                         ("live", False, True),
-                        (" pada Streamlit Community Cloud beserta ", False, False),
+                        (" beserta ", False, False),
                         ("sidebar", False, True),
                         (" identitas empat anggota tim dan spesifikasi model.", False, False),
                     ],
@@ -504,35 +476,20 @@ def generate_testing_docx(docx_path: Path) -> None:
             "heading": "3.2 TC-02 — Preset Profil Risiko Rendah",
             "analysis": [
                 (
-                    "Ketika tombol ",
+                    "Tombol ",
                     False,
                     False,
                 ),
                 ("Isi Contoh Profil Risiko Rendah", False, True),
                 (
-                    " dijalankan dan dianalisis, sistem mengeluarkan status ",
+                    " diklik lalu dianalisis. Aplikasi menampilkan status ",
                     False,
                     False,
                 ),
                 ("Tidak Berisiko / Risiko Rendah (Outcome = 0)", True, False),
-                (
-                    " dengan probabilitas risiko ",
-                    False,
-                    False,
-                ),
+                (" dengan probabilitas ", False, False),
                 ("2,17%", True, False),
-                (
-                    ". Seluruh delapan fitur tercatat diproses dengan status ",
-                    False,
-                    False,
-                ),
-                ("Nilai Asli", False, True),
-                (
-                    " tanpa imputasi maupun pemangkasan, disertai tabel perbandingan ambang klinis PERKENI 2024 dan ADA 2026 "
-                    "yang menempatkan glukosa (95,0 mg/dL) serta tekanan darah (68,0 mmHg) pada rentang normal.",
-                    False,
-                    False,
-                ),
+                (", dan kedelapan fitur dicatat sebagai Nilai Asli pada tabel referensi klinis.", False, False),
             ],
             "figures": [
                 (
@@ -541,7 +498,7 @@ def generate_testing_docx(docx_path: Path) -> None:
                     [
                         ("Hasil prediksi ", False, False),
                         ("Preset", False, True),
-                        (" Profil Risiko Rendah (probabilitas 2,17%, ", False, False),
+                        (" Profil Risiko Rendah (2,17%, ", False, False),
                         ("Outcome", False, True),
                         (" = 0) beserta tabel referensi klinis.", False, False),
                     ],
@@ -551,24 +508,19 @@ def generate_testing_docx(docx_path: Path) -> None:
         {
             "heading": "3.3 TC-03 — Preset Profil Risiko Tinggi",
             "analysis": [
-                (
-                    "Penekanan tombol ",
-                    False,
-                    False,
-                ),
+                ("Setelah tombol ", False, False),
                 ("Isi Contoh Profil Risiko Tinggi", False, True),
                 (
-                    " mengisi seluruh delapan parameter berisiko dan menampilkan notifikasi konfirmasi sebelum proses "
-                    "analisis dijalankan. Setelah dieksekusi, model memprediksi status ",
+                    " diklik, form terisi otomatis disertai pesan konfirmasi hijau di atasnya. Hasil analisis memprediksi ",
                     False,
                     False,
                 ),
                 ("Berisiko Diabetes (Outcome = 1)", True, False),
-                (" dengan probabilitas ", False, False),
+                (" sebesar ", False, False),
                 ("92,77%", True, False),
                 (
-                    ", serta menandai indikator glukosa pradiabetes/TGT (140–199 mg/dL), tekanan darah kategori "
-                    "waspada (>= 80 mmHg), obesitas (IMT >= 25 kg/m²), dan usia sasaran skrining PERKENI (> 40 tahun).",
+                    " dengan tanda glukosa pradiabetes (140–199 mg/dL), tekanan darah waspada (>= 80 mmHg), "
+                    "obesitas (>= 25 kg/m²), dan usia di atas 40 tahun.",
                     False,
                     False,
                 ),
@@ -578,16 +530,16 @@ def generate_testing_docx(docx_path: Path) -> None:
                     SHOTS_DIR / "gambar_3_tc03_form.png",
                     3,
                     [
-                        ("Pengisian otomatis formulir ", False, False),
+                        ("Pengisian otomatis form ", False, False),
                         ("Preset", False, True),
-                        (" Profil Risiko Tinggi beserta pesan konfirmasi sistem.", False, False),
+                        (" Profil Risiko Tinggi beserta pesan konfirmasi.", False, False),
                     ],
                 ),
                 (
                     SHOTS_DIR / "gambar_4_tc03_hasil.png",
                     4,
                     [
-                        ("Hasil prediksi Profil Risiko Tinggi (probabilitas 92,77%, ", False, False),
+                        ("Hasil prediksi Profil Risiko Tinggi (92,77%, ", False, False),
                         ("Outcome", False, True),
                         (" = 1) dan tabel perbandingan referensi klinis.", False, False),
                     ],
@@ -598,23 +550,14 @@ def generate_testing_docx(docx_path: Path) -> None:
             "heading": "3.4 TC-04 — Imputasi Otomatis Nilai 0 Medis dan IQR Capping",
             "analysis": [
                 (
-                    "Skenario ini menguji ketahanan prapemrosesan menggunakan masukan manual berisi angka 0 pada "
-                    "Pregnancies (0), tiga kolom medis kosong (BloodPressure = 0,0, SkinThickness = 0,0, BMI = 0,0), serta "
-                    "nilai ekstrem Insulin = 500,0. Aplikasi mempertahankan Pregnancies = 0 sebagai ",
+                    "Pada pengujian ini, kolom BloodPressure, SkinThickness, dan BMI sengaja diisi 0, sedangkan Insulin "
+                    "diisi 500,0 (DPF = 0,405 dan Age = 35). Aplikasi otomatis mengisi ketiga kolom 0 dengan median data "
+                    "latih (72,0; 29,0; dan 32,4), memotong Insulin ke batas atas IQR 344,750, membiarkan Pregnancies "
+                    "tetap 0, serta menghasilkan probabilitas ",
                     False,
                     False,
                 ),
-                ("Nilai Asli", False, True),
-                (
-                    ", mengimputasi tiga kolom medis memakai median data latih (72,0; 29,0; dan 32,4), memangkas "
-                    "Insulin ke batas atas IQR (344,750), menampilkan notifikasi transparan atas kedua penyesuaian "
-                    "tersebut, dan menghasilkan prediksi ",
-                    False,
-                    False,
-                ),
-                ("Outcome = 0", True, False),
-                (" sebesar ", False, False),
-                ("41,08%", True, False),
+                ("41,08% (Outcome = 0)", True, False),
                 (".", False, False),
             ],
             "figures": [
@@ -623,7 +566,7 @@ def generate_testing_docx(docx_path: Path) -> None:
                     5,
                     [
                         (
-                            "Masukan manual TC-04 dengan nilai 0 pada fitur medis dan nilai ekstrem Insulin = 500,0.",
+                            "Input manual TC-04 dengan nilai 0 pada fitur medis dan Insulin = 500,0.",
                             False,
                             False,
                         )
@@ -633,15 +576,11 @@ def generate_testing_docx(docx_path: Path) -> None:
                     SHOTS_DIR / "gambar_6_tc04_hasil.png",
                     6,
                     [
-                        (
-                            "Hasil prediksi TC-04 (probabilitas 41,08%, ",
-                            False,
-                            False,
-                        ),
+                        ("Hasil prediksi TC-04 (41,08%, ", False, False),
                         ("Outcome", False, True),
-                        (" = 0) beserta notifikasi imputasi median, ", False, False),
+                        (" = 0) beserta notifikasi imputasi median dan ", False, False),
                         ("IQR capping", False, True),
-                        (", dan status tabel prapemrosesan.", False, False),
+                        (".", False, False),
                     ],
                 ),
             ],
@@ -650,42 +589,31 @@ def generate_testing_docx(docx_path: Path) -> None:
             "heading": "3.5 TC-05 — Input Manual Data Klinis Parsial",
             "analysis": [
                 (
-                    "Pada uji masukan parsial (Pregnancies = 2, Glucose = 145,0, BloodPressure = 84,0, BMI = 31,5, "
-                    "DPF = 0,520, Age = 42, serta SkinThickness = 0,0 dan Insulin = 0,0), sistem otomatis mengganti "
-                    "kedua fitur yang tidak tersedia dengan median data latih (29,0 mm dan 125,0 μU/mL) sambil membiarkan "
-                    "enam fitur lainnya tetap sebagai ",
+                    "Pengujian input parsial dilakukan dengan mengisi Pregnancies = 2, Glucose = 145,0, "
+                    "BloodPressure = 84,0, BMI = 31,5, DPF = 0,520, Age = 42, serta membiarkan SkinThickness dan Insulin "
+                    "bernilai 0. Sistem mengganti kedua nilai 0 dengan median data latih (29,0 dan 125,0), membiarkan "
+                    "enam fitur lain sebagai Nilai Asli, lalu memprediksi ",
                     False,
                     False,
                 ),
-                ("Nilai Asli", False, True),
-                (
-                    ". Model menghasilkan prediksi ",
-                    False,
-                    False,
-                ),
-                ("Berisiko Diabetes (Outcome = 1)", True, False),
+                ("Outcome = 1", True, False),
                 (" dengan probabilitas ", False, False),
                 ("62,42%", True, False),
-                (
-                    " selaras dengan indikator klinis pradiabetes (145 mg/dL), tekanan darah waspada (84 mmHg), "
-                    "dan obesitas (IMT 31,5 kg/m²).",
-                    False,
-                    False,
-                ),
+                (".", False, False),
             ],
             "figures": [
                 (
                     SHOTS_DIR / "gambar_7_tc05_form.png",
                     7,
                     [
-                        ("Masukan manual TC-05 dengan profil klinis parsial (SkinThickness = 0,0 dan Insulin = 0,0).", False, False)
+                        ("Input manual TC-05 dengan SkinThickness = 0,0 dan Insulin = 0,0.", False, False)
                     ],
                 ),
                 (
                     SHOTS_DIR / "gambar_8_tc05_hasil.png",
                     8,
                     [
-                        ("Hasil prediksi TC-05 (probabilitas 62,42%, ", False, False),
+                        ("Hasil prediksi TC-05 (62,42%, ", False, False),
                         ("Outcome", False, True),
                         (" = 1) dan notifikasi imputasi otomatis ", False, False),
                         ("SkinThickness", False, True),
@@ -709,20 +637,17 @@ def generate_testing_docx(docx_path: Path) -> None:
     add_body_paragraph(
         doc,
         [
-            ("Seluruh lima skenario pengujian ", False, False),
-            ("Black-Box Testing", False, True),
             (
-                " (5/5 atau 100%) pada lingkungan produksi Streamlit Community Cloud dinyatakan ",
+                "Dari hasil pengujian terhadap lima skenario pada aplikasi live, seluruh kasus uji (TC-01 sampai "
+                "TC-05) berjalan sesuai hasil yang diharapkan tanpa error. Tombol preset, pengisian otomatis nilai 0 "
+                "pada fitur medis memakai median data latih, pemotongan nilai ekstrem lewat ",
                 False,
                 False,
             ),
-            ("Lulus (Valid)", True, False),
-            (". Hasil pengujian membuktikan bahwa sinkronisasi antara ", False, False),
-            ("pipeline", False, True),
+            ("IQR capping", False, True),
             (
-                " prapemrosesan (preprocess_config.json dan scaler.joblib) dengan model BPNN Skenario 3 "
-                "(best_bpnn_model.joblib) berjalan konsisten tanpa kebocoran data maupun galat inferensi, sehingga "
-                "aplikasi purwarupa layak digunakan untuk demonstrasi skrining awal risiko diabetes melitus.",
+                ", dan prediksi probabilitas oleh model BPNN Skenario 3 mengeluarkan nilai yang tepat. Dengan "
+                "demikian, seluruh alur prapemrosesan dan prediksi pada aplikasi web sudah berjalan dengan baik.",
                 False,
                 False,
             ),
@@ -766,7 +691,7 @@ try {
         capture_output=True,
         text=True,
         env=env,
-        timeout=90,
+        timeout=180,
         check=False,
     )
     if proc.returncode != 0:
