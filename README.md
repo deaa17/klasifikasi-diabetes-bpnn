@@ -32,6 +32,7 @@ PROJECT AKHIR/
 │   ├── convert_to_docx.py
 │   └── convert_lengkap_to_docx.py
 ├── 5_Jurnal_Referensi/         # 12 PDF literatur rujukan ilmiah [1]–[12]
+├── 5_Dokumentasi_Pengujian/    # Dokumentasi Black-Box Testing aplikasi live (DOCX & PDF)
 ├── .gitignore
 └── README.md
 ```
@@ -48,7 +49,12 @@ Model terbaik yang terpilih adalah **Skenario 3 (`Reg L2 + Early Stopping + Bala
 | **Test Accuracy** | **72,08%** |
 | **Generalization Gap (Train - Test)** | **6,42%** (*Accuracy*) / **7,09%** (*F1*) |
 
-## Cara Menjalankan Aplikasi Streamlit
+## Akses Aplikasi Live & Cara Menjalankan Lokal
+
+Aplikasi skrining telah di-*deploy* dan dapat diakses langsung secara daring melalui tautan berikut:
+- **Aplikasi Web Live (Streamlit Cloud):** https://skrining-diabetes-bpnn.streamlit.app/
+
+Untuk menjalankan aplikasi secara lokal:
 
 1. Pasang dependensi aplikasi web:
    ```bash

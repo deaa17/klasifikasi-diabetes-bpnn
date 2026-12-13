@@ -18,7 +18,10 @@ Purwarupa aplikasi web berbasis **Streamlit** (*standalone*) untuk skrining awal
   - `artifacts/model_metadata.json`
 - `screenshots/`: Tangkapan layar aplikasi (`ui_input.png` dan `ui_hasil.png`).
 
-## Cara Menjalankan Aplikasi
+## Tautan Aplikasi Live
+- **Streamlit Community Cloud:** https://skrining-diabetes-bpnn.streamlit.app/
+
+## Cara Menjalankan Aplikasi Lokal
 
 1. Pastikan dependensi terpasang:
    ```bash
