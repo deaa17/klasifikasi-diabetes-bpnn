@@ -2,6 +2,12 @@
 
 Purwarupa aplikasi web berbasis **Streamlit** (*standalone*) untuk skrining awal risiko diabetes melitus menggunakan model *Backpropagation Neural Network* (BPNN) terbaik (`Skenario 3 — Reg L2 + Early Stopping + Balanced`, arsitektur `8-32-16-1`) dan parameter prapemrosesan bebas *data leakage*.
 
+## Tim Penyusun
+1. **Nisrina Retnosari** (`2401020060`)
+2. **Dhiya Zarifa** (`2401020075`)
+3. **Adib Haryadi** (`2401020076`)
+4. **Muhammad Ghiffary Zakka Wali Andry** (`2401020088`)
+
 ## Struktur Berkas Mandiri
 - `app.py`: Antarmuka Streamlit dan *pipeline* inferensi tunggal yang konsisten dengan alur *split-first*.
 - `requirements.txt`: Daftar pustaka Python yang diperlukan.

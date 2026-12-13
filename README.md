@@ -6,6 +6,7 @@ Proyek **Project 3 Data Science** yang membangun alur prapemrosesan data klinis 
 1. **Nisrina Retnosari** (`2401020060`)
 2. **Dhiya Zarifa** (`2401020075`)
 3. **Adib Haryadi** (`2401020076`)
+4. **Muhammad Ghiffary Zakka Wali Andry** (`2401020088`)
 
 ## Struktur Direktori
 

@@ -380,7 +380,8 @@ def main() -> None:
             "**Tim Penyusun (Project 3 Data Science):**\n"
             "- Nisrina Retnosari (`2401020060`)\n"
             "- Dhiya Zarifa (`2401020075`)\n"
-            "- Adib Haryadi (`2401020076`)"
+            "- Adib Haryadi (`2401020076`)\n"
+            "- Muhammad Ghiffary Zakka Wali Andry (`2401020088`)"
         )
         st.divider()
         st.subheader("Spesifikasi Model BPNN")
